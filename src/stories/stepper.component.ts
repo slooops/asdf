@@ -1,42 +1,29 @@
 import { Component, Input } from "@angular/core";
-import { CommonModule } from "@angular/common";
 
 @Component({
   selector: "asdf-stepper",
   standalone: true,
-  imports: [CommonModule],
   template: `
-    <div class="flowchart-container">
-      <div class="slider-bar">
-        <div *ngFor="let step of steps; let i = index" class="step-wrapper">
-          <!-- Circle with Step Label -->
-          <div class="circle-wrapper-loop">
-            <p class="circle-caption-loop">{{ step.label }}</p>
-            <div
-              class="circle-loop"
-              [ngClass]="{ 'circle-active': i === activeStep }"
-            ></div>
-            <p class="circle-subcaption">
-              {{ step.subCaption || "N/A" }}
-            </p>
-          </div>
-
-          <!-- Chevron for Connecting Steps -->
-          <div *ngIf="i < steps.length - 1" class="chevron-wrapper-loop">
-            <div class="chevron"></div>
-            <div class="chevron-white"></div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <ol class="steps" aria-label="Workflow progress">
+      @for (step of steps; track $index) {
+        <li class="step"
+            [class.complete]="$index < activeStep"
+            [attr.aria-current]="$index === activeStep ? 'step' : null">
+          <span class="marker" aria-hidden="true">{{ $index < activeStep ? '✓' : $index + 1 }}</span>
+          <span class="copy">
+            <strong>{{ step.label }}</strong>
+            @if (step.subCaption) { <span class="caption">{{ step.subCaption }}</span> }
+            <span class="status">{{ $index < activeStep ? 'Complete' : $index === activeStep ? 'In progress' : 'Upcoming' }}</span>
+          </span>
+        </li>
+      }
+    </ol>
   `,
   styleUrls: ["./stepper.css"],
 })
-/** @deprecated This component is deprecated and will be removed in a future release. */
 export class StepperComponent {
-  /** Array of steps for the stepper */
   @Input() steps: Array<{ label: string; subCaption?: string }> = [];
 
-  /** Index of the active step */
-  @Input() activeStep: number = 0;
+  /** Zero-based current step; use steps.length for a completed workflow. */
+  @Input() activeStep = 0;
 }
