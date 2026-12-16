@@ -23,7 +23,7 @@ const preview: Preview = {
   initialGlobals: { orbitTheme: "dark" },
   decorators: [
     (story, { globals }) => {
-      document.documentElement.dataset.orbitTheme = globals["orbitTheme"] === "light" ? "light" : "dark";
+      document.documentElement.dataset["orbitTheme"] = globals["orbitTheme"] === "light" ? "light" : "dark";
       return story();
     },
   ],
