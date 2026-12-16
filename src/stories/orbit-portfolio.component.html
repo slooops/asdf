@@ -1,0 +1,76 @@
+<main class="portfolio">
+  <header class="masthead">
+    <span class="brand"><span aria-hidden="true">◉</span> ASDF / ORBIT</span>
+    <a href="https://slooops.com" target="_top">Back to slooops.com <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <section class="intro" aria-labelledby="orbit-intro">
+    <div class="intro-copy">
+      <p class="index">01 / A PERSONAL DESIGN SYSTEM</p>
+      <h1 id="orbit-intro">Orbit<span>.</span></h1>
+      <p class="headline">A design system with room to play.</p>
+      <p class="lede">I build design systems at Cisco, where the work is private. Orbit is my independent portfolio project: a place to show how I turn expressive type, electric color, and playful data displays into a reusable Angular library.</p>
+      <div class="actions">
+        <a class="primary" href="#signal-desk">Explore the live demo <span aria-hidden="true">↓</span></a>
+        <a class="secondary" [href]="story('/docs/foundations-orbit--docs')" target="_top">Open the foundations <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="poster" aria-hidden="true">
+      <span class="poster-id">ORBIT / FIELD NOTES</span>
+      <span class="orbital ring-a"></span>
+      <span class="orbital ring-b"></span>
+      <span class="orbital ring-c"></span>
+      <span class="planet"></span>
+      <span class="satellite"></span>
+      <span class="poster-caption">FIG 01 <span>•</span> COLOR IN MOTION</span>
+    </div>
+  </section>
+
+  <section class="principles" aria-label="What Orbit demonstrates">
+    <article><p class="index">01 / TOKENS</p><h2>Color with a job.</h2><p>Electric blue sets the scene, lime points to what matters, and sunset hues give data its own voice. Try the Storybook theme switch to see both palettes.</p></article>
+    <article><p class="index">02 / COMPOSITION</p><h2>Small parts, bigger ideas.</h2><p>Space Grotesk gives the numbers a voice. Mono labels and shared chart conventions keep very different shapes readable together.</p></article>
+    <article><p class="index">03 / STATES</p><h2>Design past the happy path.</h2><p>Every instrument has a useful text reading. Isolated stories make it easy to try different values, empty data, and a completed target.</p></article>
+  </section>
+
+  <section id="signal-desk" class="desk" aria-labelledby="signal-title">
+    <div class="desk-head">
+      <div>
+        <p class="index">02 / LIVE COMPONENT STUDY</p>
+        <h2 id="signal-title">Signal Desk</h2>
+        <p>Five instruments, one fictional release. Switch snapshots to see how the same components respond as the release moves forward.</p>
+      </div>
+      <div class="phase" role="group" aria-label="Release snapshot">
+        <button type="button" (click)="phase = 'preview'" [attr.aria-pressed]="phase === 'preview'">Preview</button>
+        <button type="button" (click)="phase = 'release'" [attr.aria-pressed]="phase === 'release'">Release</button>
+      </div>
+    </div>
+
+    <div class="instruments">
+      <div class="tile wide">
+        <asdf-orbit-ramp [points]="sample.cycles" unit="patterns shipped"></asdf-orbit-ramp>
+        <a [href]="instrument('delivery-ramp')" target="_top">Explore Delivery Ramp <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tile">
+        <asdf-orbit-pulse [value]="sample.replies" caption="Reviewers responded"></asdf-orbit-pulse>
+        <a [href]="instrument('feedback-pulse')" target="_top">Explore Feedback Pulse <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tile wide">
+        <asdf-orbit-capsule [value]="sample.coverage" [metrics]="sample.docs" description="Patterns documented"></asdf-orbit-capsule>
+        <a [href]="instrument('coverage-capsule')" target="_top">Explore Coverage Capsule <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tile">
+        <asdf-orbit-route [value]="sample.checks" [target]="10"></asdf-orbit-route>
+        <a [href]="instrument('review-route')" target="_top">Explore Review Route <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="tile full">
+        <asdf-orbit-tick-scale heading="Preview traffic" unit="events" [value]="sample.traffic" [max]="2400" [metrics]="sample.builds"></asdf-orbit-tick-scale>
+        <a [href]="instrument('signal-capacity')" target="_top">Explore Signal Capacity <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><p class="index">03 / KEEP EXPLORING</p><h2>See how the pieces fit.</h2></div>
+    <a class="secondary" [href]="story('/story/foundations-orbit-library--release-desk')" target="_top">Visit the Release Desk <span aria-hidden="true">↗</span></a>
+  </footer>
+</main>

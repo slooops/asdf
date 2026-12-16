@@ -28,6 +28,7 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    options: { storySort: { order: ["Foundations", ["Start Here", "Orbit", "Orbit Library"], "Components", "Compounds"] } },
     docs: { container: OrbitDocsContainer },
     controls: {
       matchers: {
