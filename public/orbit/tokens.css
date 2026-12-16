@@ -33,6 +33,9 @@
   --orbit-on-blue: var(--orbit-paper);
   --orbit-on-acid: var(--orbit-night);
   --orbit-goal-fill: var(--orbit-acid);
+  --orbit-avatar-online: var(--orbit-acid);
+  --orbit-avatar-offline: var(--orbit-fg-muted);
+  --orbit-avatar-busy: var(--orbit-error);
 }
 :root[data-orbit-theme="light"] {
   --orbit-canvas: #f1effa;
@@ -52,6 +55,7 @@
   --orbit-hero-violet: #c9baff;
   --orbit-hero-sunset: #ffccad;
   --orbit-goal-fill: var(--orbit-blue);
+  --orbit-avatar-online: #007451;
 }
 html[data-orbit-theme] body.sb-show-main {
   background: var(--orbit-canvas);
