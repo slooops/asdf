@@ -8,8 +8,8 @@
   position: absolute;
   padding: .4rem .65rem;
   border-radius: 6px;
-  background-color: var(--orbit-panel,#1c1b32);
-  color: var(--orbit-paper,#fbfaff);
+  background-color: var(--orbit-surface,#1c1b32);
+  color: var(--orbit-fg,#fbfaff);
   border:1px solid #8179a9;
   box-shadow:0 8px 25px #100f2250;
   font-family: var(--orbit-font, "Space Grotesk", system-ui, sans-serif);

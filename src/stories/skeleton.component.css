@@ -1,5 +1,5 @@
 .asdf-skeleton {
-  background: linear-gradient(90deg, #302750 25%, #514678 50%, #302750 75%);
+  background: linear-gradient(90deg, var(--orbit-raised,#302750) 25%, var(--orbit-track,#514678) 50%, var(--orbit-raised,#302750) 75%);
   background-size: 200% 100%;
   animation: asdf-shimmer 1.5s infinite ease-in-out;
   border-radius: 4px;

@@ -1,5 +1,5 @@
 :host{display:block}
-.asdf-progress{position:relative;width:100%;height:.7rem;overflow:hidden;border-radius:999px;background:#383051}
+.asdf-progress{position:relative;width:100%;height:.7rem;overflow:hidden;border-radius:999px;background:var(--orbit-track,#383051)}
 .asdf-progress-bar{height:100%;border-radius:inherit;background:transparent;background-image:none}
 .asdf-progress-bar:not([style*="background-color"]){background:var(--orbit-sunset,linear-gradient(115deg,#ff9854,#ff589e,#a47aff))}
 .asdf-progress--error .asdf-progress-bar:not([style*="background-color"]){background:#ff779e}

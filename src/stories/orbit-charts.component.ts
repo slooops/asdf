@@ -36,17 +36,17 @@ function percent(value: number): number {
   `,
   styles: [`
     :host {display:block;min-inline-size:0;font-family:var(--orbit-font,system-ui)}
-    .panel {padding:clamp(1rem,4vw,1.75rem);border-radius:var(--orbit-radius,1.5rem);background:linear-gradient(145deg,#2c2452,var(--orbit-panel,#1c1b32) 72%);border:1px solid var(--orbit-line,#454264);color:var(--orbit-paper,#fbfaff)}
+    .panel {padding:clamp(1rem,4vw,1.75rem);border-radius:var(--orbit-radius,1.5rem);background:linear-gradient(145deg,var(--orbit-tint,#2c2452),var(--orbit-surface,#1c1b32) 72%);border:1px solid var(--orbit-border,#454264);color:var(--orbit-fg,#fbfaff)}
     .eyebrow, li {font: .6875rem var(--orbit-mono,monospace)}
-    .eyebrow {margin:0;color:var(--orbit-acid,#efff46);letter-spacing:.12em}
+    .eyebrow {margin:0;color:var(--orbit-emphasis,#efff46);letter-spacing:.12em}
     h2 {margin:.35rem 0 1.2rem;font-size:clamp(1.5rem,5vw,2.4rem);letter-spacing:-.045em}
     ul {display:grid;gap:.85rem;list-style:none;margin:0;padding:0}
     li {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.32rem .75rem;align-items:center}
     .name {overflow-wrap:anywhere}
-    .amount {font-variant-numeric:tabular-nums;color:var(--orbit-acid,#efff46)}
-    .track {grid-column:1/-1;display:block;height:.5rem;background:#ffffff29;border-radius:.2rem;overflow:hidden}
+    .amount {font-variant-numeric:tabular-nums;color:var(--orbit-emphasis,#efff46)}
+    .track {grid-column:1/-1;display:block;height:.5rem;background:var(--orbit-track,#514678);border-radius:.2rem;overflow:hidden}
     .fill {display:block;height:100%;border-radius:inherit;background:var(--orbit-sunset,linear-gradient(90deg,#ff9854,#a47aff))}
-    .empty {margin:0;color:var(--orbit-paper,#fbfaff)}
+    .empty {margin:0;color:var(--orbit-fg,#fbfaff)}
   `],
 })
 export class OrbitBarsComponent {
@@ -76,17 +76,17 @@ export class OrbitBarsComponent {
   `,
   styles: [`
     :host {display:block;min-inline-size:0;font-family:var(--orbit-font,system-ui)}
-    .panel {display:grid;grid-template-columns:minmax(0,1fr) minmax(3.5rem,36%);align-items:center;gap:.65rem;padding:clamp(1rem,4vw,1.75rem);border:1px solid var(--orbit-line,#454264);border-radius:var(--orbit-radius,1.5rem);background:var(--orbit-panel,#1c1b32);color:var(--orbit-paper,#fbfaff)}
+    .panel {display:grid;grid-template-columns:minmax(0,1fr) minmax(3.5rem,36%);align-items:center;gap:.65rem;padding:clamp(1rem,4vw,1.75rem);border:1px solid var(--orbit-border,#454264);border-radius:var(--orbit-radius,1.5rem);background:var(--orbit-surface,#1c1b32);color:var(--orbit-fg,#fbfaff)}
     .eyebrow,.detail {font:.6875rem var(--orbit-mono,monospace);margin:0}
-    .eyebrow {color:var(--orbit-acid,#efff46);letter-spacing:.12em}
+    .eyebrow {color:var(--orbit-emphasis,#efff46);letter-spacing:.12em}
     h2 {font-size:clamp(1rem,3vw,1.45rem);margin:.4rem 0;overflow-wrap:anywhere}
     .value {font-size:clamp(2.2rem,7vw,4rem);font-weight:700;line-height:1;letter-spacing:-.07em;margin:.45rem 0;font-variant-numeric:tabular-nums}
     .value span {font-size:.45em;margin-inline-start:.15em}
-    .detail {color:var(--orbit-muted,#c9c6e0)}
+    .detail {color:var(--orbit-fg-muted,#c9c6e0)}
     svg {width:100%;display:block;transform:rotate(-90deg)}
     circle {fill:none;stroke-width:13}
-    .track {stroke:var(--orbit-line,#454264)}
-    .fill {stroke:var(--orbit-acid,#efff46);stroke-linecap:round}
+    .track {stroke:var(--orbit-border,#454264)}
+    .fill {stroke:var(--orbit-goal-fill,#efff46);stroke-linecap:round}
   `],
 })
 export class OrbitGoalComponent {

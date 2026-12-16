@@ -1,8 +1,10 @@
-.asdf-accordion{border:1px solid var(--orbit-line,#454264);border-radius:1rem;background:var(--orbit-panel,#1c1b32);color:var(--orbit-paper,#fbfaff);overflow:hidden;font-family:var(--orbit-font,system-ui,sans-serif)}
+.asdf-accordion{border:1px solid var(--orbit-border,#454264);border-radius:1rem;background:var(--orbit-surface,#1c1b32);color:var(--orbit-fg,#fbfaff);overflow:hidden;font-family:var(--orbit-font,system-ui,sans-serif)}
 .asdf-accordion.borderless{border-color:transparent}
 .asdf-accordion-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:start;width:100%;min-height:48px;padding:.85rem 1rem;border:0;background:transparent;color:inherit;font:700 1.05rem var(--orbit-font,system-ui,sans-serif);cursor:pointer}
-.asdf-accordion-header:hover,.asdf-accordion-header[aria-expanded="true"]{background:var(--orbit-blue,#3824ed)}
+.asdf-accordion-header:hover,.asdf-accordion-header[aria-expanded="true"]{background:var(--orbit-blue,#3824ed);color:var(--orbit-on-blue,#fbfaff)}
 .asdf-accordion-header:focus-visible{outline:2px solid var(--orbit-acid,#efff46);outline-offset:-4px}
-.asdf-accordion-header i{filter:brightness(0) invert(1);flex:none}
-.asdf-accordion-content{padding:1rem;color:var(--orbit-muted,#c9c6e0);border-block-start:1px solid var(--orbit-line,#454264);overflow-wrap:anywhere}
-.placeholder-well{min-height:5rem;border-radius:.75rem;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#aa76f488,transparent 75%),#292449}
+.asdf-accordion-header i{display:none}
+.asdf-accordion-header::after{content:"";width:.45rem;height:.45rem;flex:none;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.asdf-accordion-header[aria-expanded="true"]::after{transform:rotate(45deg)}
+.asdf-accordion-content{padding:1rem;color:var(--orbit-fg-muted,#c9c6e0);border-block-start:1px solid var(--orbit-border,#454264);overflow-wrap:anywhere}
+.placeholder-well{min-height:5rem;border-radius:.75rem;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#aa76f488,transparent 75%),var(--orbit-raised,#302750)}

@@ -3,7 +3,7 @@
 .asdf-breadcrumb-item{display:inline-flex;align-items:center;gap:.4rem;min-width:0;overflow-wrap:anywhere}
 .asdf-breadcrumb-link,.asdf-breadcrumb-current{display:inline-block;padding:.35rem .6rem;border-radius:.55rem}
 .asdf-breadcrumb-link{color:inherit;text-decoration:underline;text-underline-offset:.2em}
-.asdf-breadcrumb-link:hover{background:var(--orbit-blue,#3824ed);color:var(--orbit-paper,#fbfaff)}
+.asdf-breadcrumb-link:hover{background:var(--orbit-blue,#3824ed);color:var(--orbit-on-blue,#fbfaff)}
 .asdf-breadcrumb-link:focus-visible{outline:2px solid var(--orbit-focus,#6948ff);outline-offset:3px}
-.asdf-breadcrumb-current{background:var(--orbit-panel,#1c1b32);color:var(--orbit-acid,#efff46);font-weight:700}
+.asdf-breadcrumb-current{background:var(--orbit-surface,#1c1b32);color:var(--orbit-emphasis,#efff46);font-weight:700}
 .asdf-breadcrumb-separator{color:inherit;font:.82rem var(--orbit-mono,ui-monospace,monospace)}

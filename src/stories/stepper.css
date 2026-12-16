@@ -1,12 +1,13 @@
 :host {display:block;container-type:inline-size;font-family:var(--orbit-font,system-ui,sans-serif)}
 .steps {display:flex;gap:.75rem;margin:0;padding:0;list-style:none}
-.step {display:flex;flex:1 1 0;align-items:flex-start;gap:.65rem;min-width:0;padding:1rem;border:1px solid var(--orbit-line,#454264);border-radius:1rem;background:var(--orbit-panel,#1c1b32);color:var(--orbit-paper,#fbfaff)}
-.marker {display:grid;place-items:center;flex:0 0 1.8rem;aspect-ratio:1;border-radius:50%;background:var(--orbit-line,#454264);font:.8rem var(--orbit-mono,monospace)}
+.step {display:flex;flex:1 1 0;align-items:flex-start;gap:.65rem;min-width:0;padding:1rem;border:1px solid var(--orbit-border,#454264);border-radius:1rem;background:var(--orbit-surface,#1c1b32);color:var(--orbit-fg,#fbfaff)}
+.marker {display:grid;place-items:center;flex:0 0 1.8rem;aspect-ratio:1;border-radius:50%;background:var(--orbit-border,#454264);font:.8rem var(--orbit-mono,monospace)}
 .copy {display:grid;gap:.25rem;min-width:0;overflow-wrap:anywhere}
-.caption {font-size:.84rem;color:var(--orbit-muted,#c9c6e0)}
-.status {font:.68rem var(--orbit-mono,monospace);color:var(--orbit-muted,#c9c6e0);text-transform:uppercase;letter-spacing:.04em}
-.complete .marker {background:var(--orbit-acid,#efff46);color:var(--orbit-night,#100f22)}
-.step[aria-current="step"] {background:var(--orbit-blue,#3824ed);border-color:var(--orbit-acid,#efff46)}
-.step[aria-current="step"] .marker {background:var(--orbit-paper,#fbfaff);color:var(--orbit-blue,#3824ed)}
+.caption {font-size:.84rem;color:var(--orbit-fg-muted,#c9c6e0)}
+.status {font:.68rem var(--orbit-mono,monospace);color:var(--orbit-fg-muted,#c9c6e0);text-transform:uppercase;letter-spacing:.04em}
+.complete .marker {background:var(--orbit-acid,#efff46);color:var(--orbit-on-acid,#100f22)}
+.step[aria-current="step"] {background:var(--orbit-blue,#3824ed);border-color:var(--orbit-emphasis,#efff46);color:var(--orbit-on-blue,#fbfaff)}
+.step[aria-current="step"] .marker {background:var(--orbit-on-blue,#fbfaff);color:var(--orbit-blue,#3824ed)}
 .step[aria-current="step"] .status {color:var(--orbit-acid,#efff46)}
+.step[aria-current="step"] .caption {color:#e9e4ff}
 @container (max-width:48rem) {.steps {flex-direction:column}.step {flex-basis:auto}}

@@ -89,5 +89,5 @@
   outline-offset: 3px;
 }
 
-.asdf-toggle-track--on .asdf-toggle-thumb {background:var(--orbit-night,#100f22)}
+.asdf-toggle-track--on .asdf-toggle-thumb {background:var(--orbit-on-acid,#100f22)}
 @media (prefers-reduced-motion: reduce) {.asdf-toggle-track,.asdf-toggle-thumb {transition:none}}

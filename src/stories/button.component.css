@@ -2,10 +2,10 @@
   min-block-size:44px; max-inline-size:100%; padding:.6rem 1.15rem;
   border:1px solid transparent; border-radius:999px; cursor:pointer;
   font:700 1rem/1.2 var(--orbit-font,system-ui); overflow-wrap:anywhere;
-  background:var(--orbit-panel,#1c1b32); color:var(--orbit-paper,#fbfaff);
+  background:var(--orbit-surface,#1c1b32); color:var(--orbit-fg,#fbfaff);
 }
-.asdf-button--primary {background:var(--orbit-acid,#efff46);color:var(--orbit-night,#100f22);border-color:var(--orbit-night,#100f22)}
-.asdf-button--secondary {border-color:var(--orbit-line,#454264)}
+.asdf-button--primary {background:var(--orbit-acid,#efff46);color:var(--orbit-on-acid,#100f22);border-color:var(--orbit-on-acid,#100f22)}
+.asdf-button--secondary {border-color:var(--orbit-border,#454264)}
 .asdf-button--tertiary {background:transparent;border-color:currentColor;color:var(--orbit-context-ink,#302089)}
 .asdf-button--danger {background:#a72451;color:#fff}
 .asdf-button--small {font-size:.875rem;padding-inline:.85rem}
