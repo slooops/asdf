@@ -71,7 +71,20 @@
     <link href="./sb-addons/chromatic-com-storybook-11/manager-bundle.js" rel="modulepreload" />
     
     <link href="./sb-addons/interactions-12/manager-bundle.js" rel="modulepreload" />
-       
+    
+    <link href="./sb-addons/storybook-13/manager-bundle.js" rel="modulepreload" />
+      
+
+  <link rel="stylesheet" href="./orbit/tokens.css">
+  <style>
+    /* Storybook 8 hardcodes white for selected sidebar rows. */
+    :root:not([data-orbit-theme="light"]) [data-item-id][data-selected="true"],
+    :root:not([data-orbit-theme="light"]) [data-item-id][data-selected="true"] a,
+    :root:not([data-orbit-theme="light"]) [data-item-id][data-selected="true"] svg {
+      color: var(--orbit-night, #100f22);
+    }
+  </style>
+ 
 
     <style>
       #storybook-root[hidden] {
@@ -177,6 +190,8 @@
         import './sb-addons/chromatic-com-storybook-11/manager-bundle.js';
       
         import './sb-addons/interactions-12/manager-bundle.js';
+      
+        import './sb-addons/storybook-13/manager-bundle.js';
       
       
       import './sb-manager/runtime.js';
