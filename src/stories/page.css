@@ -1,69 +1,9 @@
-.storybook-page {
-  margin: 0 auto;
-  padding: 48px 20px;
-  max-width: 600px;
-  color: #333;
-  font-size: 14px;
-  line-height: 24px;
-  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-.storybook-page h2 {
-  display: inline-block;
-  vertical-align: top;
-  margin: 0 0 4px;
-  font-weight: 700;
-  font-size: 32px;
-  line-height: 1;
-}
-
-.storybook-page p {
-  margin: 1em 0;
-}
-
-.storybook-page a {
-  color: #1ea7fd;
-  text-decoration: none;
-}
-
-.storybook-page ul {
-  margin: 1em 0;
-  padding-left: 30px;
-}
-
-.storybook-page li {
-  margin-bottom: 8px;
-}
-
-.storybook-page .tip {
-  display: inline-block;
-  vertical-align: top;
-  margin-right: 10px;
-  border-radius: 1em;
-  background: #e7fdd8;
-  padding: 4px 12px;
-  color: #66bf3c;
-  font-weight: 700;
-  font-size: 11px;
-  line-height: 12px;
-}
-
-.storybook-page .tip-wrapper {
-  margin-top: 40px;
-  margin-bottom: 40px;
-  font-size: 13px;
-  line-height: 20px;
-}
-
-.storybook-page .tip-wrapper svg {
-  display: inline-block;
-  vertical-align: top;
-  margin-top: 3px;
-  margin-right: 4px;
-  width: 12px;
-  height: 12px;
-}
-
-.storybook-page .tip-wrapper svg path {
-  fill: #1ea7fd;
-}
+article{min-block-size:100vh;background:var(--orbit-night,#100f22);color:var(--orbit-paper,#fbfaff);font-family:var(--orbit-font,system-ui,sans-serif)}
+.storybook-page{max-inline-size:68rem;margin:auto;padding:clamp(1.5rem,8vw,6rem) clamp(1rem,5vw,3rem);background:radial-gradient(ellipse at top right,#3824ed70,transparent 60%)}
+.page-kicker,.page-note span{font:.75rem var(--orbit-mono,ui-monospace,monospace);letter-spacing:.12em;color:var(--orbit-acid,#efff46)}
+.storybook-page h2{font-size:clamp(3rem,11vw,7rem);line-height:.92;letter-spacing:-.075em;max-inline-size:11ch;margin-block:1rem}
+.storybook-page h2 span{color:var(--orbit-acid,#efff46)}
+.storybook-page p{color:var(--orbit-muted,#c9c6e0);max-inline-size:42ch}
+.storybook-page p.page-kicker{color:var(--orbit-acid,#efff46)}
+.page-note{margin-block-start:2rem;padding:1rem;border:1px solid var(--orbit-line,#454264);border-radius:1rem;background:var(--orbit-panel,#1c1b32)}
+.page-note p{margin:.4rem 0 0}

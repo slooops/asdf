@@ -5,6 +5,7 @@ import { Component, Input, Output, EventEmitter } from "@angular/core";
   selector: "asdf-tag",
   standalone: true,
   imports: [CommonModule],
+  styleUrls: ["./tag.component.css"],
   template: `
     <span
       [ngClass]="['asdf-tag', 'asdf-tag--' + size]"
@@ -16,7 +17,9 @@ import { Component, Input, Output, EventEmitter } from "@angular/core";
       {{ label }}
       <button
         *ngIf="removable"
+        type="button"
         class="asdf-tag-remove"
+        [attr.aria-label]="'Remove ' + label"
         (click)="onRemove.emit()"
       >
         ✖
@@ -26,7 +29,7 @@ import { Component, Input, Output, EventEmitter } from "@angular/core";
 })
 export class TagComponent {
   @Input() label: string = "Tag";
-  @Input() color: string = "#E1E4E8"; // Default gray background
+  @Input() color: string = "#d9caff";
   @Input() size: "small" | "medium" | "large" = "medium";
   @Input() removable: boolean = false;
 
@@ -36,10 +39,12 @@ export class TagComponent {
     const rgb = this.hexToRgb(this.color);
     if (!rgb) return "#373c42"; // fallback to dark grey
 
-    const luminance = (0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b) / 255;
-
-    // Return white text if background is dark
-    return luminance < 0.5 ? "#ffffff" : "#373c42"; // tweak the threshold if needed
+    const linear = (channel: number) => {
+      const c = channel / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    };
+    const luminance = 0.2126 * linear(rgb.r) + 0.7152 * linear(rgb.g) + 0.0722 * linear(rgb.b);
+    return luminance < 0.179 ? "#ffffff" : "#000000";
   }
 
   hexToRgb(hex: string): { r: number; g: number; b: number } | null {

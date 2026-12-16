@@ -1,38 +1,4 @@
-.form-stack {
-  align-items: stretch;
-  display: flex;
-  flex: 1 1 0px;
-  flex-flow: column;
-  gap: 10px;
-  justify-content: flex-start;
-}
-
-.form-group {
-  align-items: center;
-  display: flex;
-  flex-direction: row; /* Arrange label and input horizontally */
-  gap: 10px; /* Add spacing between label and input */
-  justify-content: space-between;
-  padding-right: 22px;
-}
-
-.button-group {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  justify-content: flex-end;
-}
-
-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: #626d7d;
-  margin: 0px;
-  line-height: 16px;
-  width: 40%; /* Adjust to your preferred label width */
-  text-align: left; /* Ensure label is left-aligned */
-}
-
-button {
-  margin-top: 15px;
-}
+:host{display:block;min-inline-size:0;font-family:var(--orbit-font,system-ui,sans-serif)}
+.form-stack{display:grid;gap:1rem;min-inline-size:0;--orbit-context-ink:var(--orbit-paper,#fbfaff);--orbit-focus:#a996ff;padding:clamp(.85rem,3vw,1.25rem);border:1px solid var(--orbit-line,#454264);border-radius:1rem;background:var(--orbit-panel,#1c1b32);color:var(--orbit-paper,#fbfaff)}
+.form-group{display:grid;min-width:0}
+.button-group{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-end}

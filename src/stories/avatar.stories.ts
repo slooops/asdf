@@ -40,11 +40,11 @@ export const WithImage: Story = {
 };
 
 export const Small: Story = {
-  args: { name: "AB", size: "small", color: "#005c85" },
+  args: { name: "AB", size: "small", color: "#3824ed" },
 };
 
 export const Large: Story = {
-  args: { name: "John Smith", size: "large", color: "#28a745" },
+  args: { name: "John Smith", size: "large", color: "#514678" },
 };
 
 export const Online: Story = {
@@ -52,7 +52,7 @@ export const Online: Story = {
 };
 
 export const Busy: Story = {
-  args: { name: "Jane Doe", size: "medium", status: "busy", color: "#dc3545" },
+  args: { name: "Jane Doe", size: "medium", status: "busy", color: "#a72451" },
 };
 
 export const AllSizes: Story = {

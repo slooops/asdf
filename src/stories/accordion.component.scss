@@ -1,75 +1,8 @@
-.asdf-accordion {
-  border: 2px solid #e1e4e8;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.asdf-accordion:hover {
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.001);
-}
-
-.asdf-accordion-header {
-  width: 100%;
-  text-align: left;
-  padding: 10px;
-  background: #fff;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-}
-
-.asdf-accordion.borderless {
-  border: none;
-  padding: 0;
-}
-
-.asdf-accordion-content {
-  padding: 16px;
-  background: white;
-  border-top: 2px solid #e1e4e8;
-}
-
-.asdf-accordion-wrapper {
-  overflow: hidden;
-  max-height: 0;
-  transition: max-height 0.7s ease, padding 0.3s ease;
-}
-
-.asdf-accordion-wrapper.open {
-  max-height: 500px;
-  padding-top: 2px;
-}
-
-.asdf-accordion-icon {
-  padding-right: 5px;
-}
-
-.placeholder-well {
-  position: relative;
-  background-color: #f7f7f7;
-  height: 150px;
-  overflow: hidden;
-
-  &:after {
-    content: "";
-    position: absolute;
-    top: var(--y, 0);
-    left: var(--x, 0);
-    transform: translate(-50%, -50%);
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.75) 0%,
-      transparent 80%
-    );
-    pointer-events: none;
-    transition: opacity 0.5s ease;
-    opacity: 0;
-  }
-
-  &:hover:after {
-    opacity: 1;
-  }
-}
+.asdf-accordion{border:1px solid var(--orbit-line,#454264);border-radius:1rem;background:var(--orbit-panel,#1c1b32);color:var(--orbit-paper,#fbfaff);overflow:hidden;font-family:var(--orbit-font,system-ui,sans-serif)}
+.asdf-accordion.borderless{border-color:transparent}
+.asdf-accordion-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:start;width:100%;min-height:48px;padding:.85rem 1rem;border:0;background:transparent;color:inherit;font:700 1.05rem var(--orbit-font,system-ui,sans-serif);cursor:pointer}
+.asdf-accordion-header:hover,.asdf-accordion-header[aria-expanded="true"]{background:var(--orbit-blue,#3824ed)}
+.asdf-accordion-header:focus-visible{outline:2px solid var(--orbit-acid,#efff46);outline-offset:-4px}
+.asdf-accordion-header i{filter:brightness(0) invert(1);flex:none}
+.asdf-accordion-content{padding:1rem;color:var(--orbit-muted,#c9c6e0);border-block-start:1px solid var(--orbit-line,#454264);overflow-wrap:anywhere}
+.placeholder-well{min-height:5rem;border-radius:.75rem;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#aa76f488,transparent 75%),#292449}

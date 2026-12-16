@@ -1,0 +1,8 @@
+:host{display:block}
+.asdf-progress{position:relative;width:100%;height:.7rem;overflow:hidden;border-radius:999px;background:#383051}
+.asdf-progress-bar{height:100%;border-radius:inherit;background:transparent;background-image:none}
+.asdf-progress-bar:not([style*="background-color"]){background:var(--orbit-sunset,linear-gradient(115deg,#ff9854,#ff589e,#a47aff))}
+.asdf-progress--error .asdf-progress-bar:not([style*="background-color"]){background:#ff779e}
+.asdf-progress--indeterminate .asdf-progress-bar{position:static;width:40%;animation:orbit-progress 1.4s ease-in-out infinite alternate}
+@keyframes orbit-progress{from{transform:translateX(-15%)}to{transform:translateX(165%)}}
+@media(prefers-reduced-motion:reduce){.asdf-progress--indeterminate .asdf-progress-bar{animation:none}}

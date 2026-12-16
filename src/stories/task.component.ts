@@ -3,22 +3,13 @@ import { Task } from "./models/task.model";
 
 @Component({
   selector: "app-task",
+  styleUrls: ["./task.component.css"],
   template: `
     <div class="list-item {{ task?.state }}">
-      <label
-        [attr.aria-label]="'archiveTask-' + task?.id"
-        for="checked-{{ task?.id }}"
-        class="checkbox"
-      >
-        <input
-          type="checkbox"
-          disabled="true"
-          [defaultChecked]="task?.state === 'TASK_ARCHIVED'"
-          name="checked-{{ task?.id }}"
-          id="checked-{{ task?.id }}"
-        />
-        <span class="checkbox-custom" (click)="onArchive(task?.id)"></span>
-      </label>
+      <button type="button" class="task-archive" [attr.aria-label]="'archiveTask-' + task?.id"
+        [attr.aria-pressed]="task?.state === 'TASK_ARCHIVED'" (click)="onArchive(task?.id)">
+        <span aria-hidden="true">{{ task?.state === 'TASK_ARCHIVED' ? '✓' : '○' }}</span>
+      </button>
       <label
         [attr.aria-label]="task?.title + ''"
         for="title-{{ task?.id }}"
@@ -35,11 +26,13 @@ import { Task } from "./models/task.model";
       </label>
       <button
         *ngIf="task?.state !== 'TASK_ARCHIVED'"
+        type="button"
         class="pin-button"
+        [attr.aria-pressed]="task?.state === 'TASK_PINNED'"
         [attr.aria-label]="'pinTask-' + task?.id"
         (click)="onPin(task?.id)"
       >
-        <span class="icon-star"></span>
+        <span aria-hidden="true">★</span>
       </button>
     </div>
   `,

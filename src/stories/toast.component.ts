@@ -5,6 +5,7 @@ import { Component, Input, Output, EventEmitter } from "@angular/core";
   selector: "asdf-toast",
   standalone: true,
   imports: [CommonModule],
+  styleUrls: ["./toast.component.css"],
   template: `
     <div class="asdf-toast" [ngClass]="'asdf-toast--' + type" *ngIf="visible">
       <i
@@ -12,9 +13,9 @@ import { Component, Input, Output, EventEmitter } from "@angular/core";
         [ngClass]="'asdf-icon-' + getIconType()"
         *ngIf="showIcon"
       ></i>
-      {{ message }}
-      <button class="asdf-toast-close" (click)="dismiss()">
-        <i class="asdf-icon asdf-icon-close"></i>
+      <span [attr.role]="type === 'error' ? 'alert' : 'status'">{{ message }}</span>
+      <button type="button" aria-label="Dismiss notification" class="asdf-toast-close" (click)="dismiss()">
+        <span aria-hidden="true">×</span>
       </button>
     </div>
   `,

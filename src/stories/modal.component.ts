@@ -8,11 +8,11 @@ import { ButtonComponent } from "./button.component";
   imports: [CommonModule, ButtonComponent],
   template: `
     <div class="asdf-modal-backdrop" *ngIf="isOpen" (click)="close()"></div>
-    <div class="asdf-modal" *ngIf="isOpen">
+    <div class="asdf-modal" *ngIf="isOpen" role="dialog" [attr.aria-label]="title">
       <div class="asdf-modal-header">
         <h3>{{ title }}</h3>
-        <button class="asdf-modal-close" (click)="close()">
-          <i class="asdf-icon asdf-icon-close"></i>
+        <button type="button" aria-label="Close dialog" class="asdf-modal-close" (click)="close()">
+          <span aria-hidden="true">×</span>
         </button>
       </div>
       <div class="asdf-modal-body">

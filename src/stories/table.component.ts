@@ -9,15 +9,17 @@ import { CardComponent } from "./card.component";
   template: `
     <asdf-card
       [container]="true"
+      [showPlaceholder]="false"
       [title]="title"
       [subtitle]="subtitle"
       [showTitle]="showTitle"
       [showSubtitle]="showSubtitle"
     >
+      <div class="asdf-table-scroll" role="region" [attr.aria-label]="title" tabindex="0">
       <table class="asdf-table">
         <thead>
           <tr>
-            <th *ngFor="let header of headers">{{ header }}</th>
+            <th scope="col" *ngFor="let header of headers">{{ header }}</th>
           </tr>
         </thead>
         <tbody>
@@ -26,6 +28,7 @@ import { CardComponent } from "./card.component";
           </tr>
         </tbody>
       </table>
+      </div>
     </asdf-card>
   `,
   styleUrls: ["./table.css"],

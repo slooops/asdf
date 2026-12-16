@@ -32,3 +32,9 @@
 .orbit-component-set {--orbit-context-ink:var(--orbit-paper);--orbit-focus:#a996ff}
 .orbit-stack {display:grid;gap:1rem}
 .orbit-row {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+
+.orbit-library {--orbit-context-ink:var(--orbit-paper);--orbit-focus:#a996ff;--orbit-toast-position:static}
+.orbit-library .orbit-hero h1 {font-size:clamp(2.8rem,10vw,6rem);overflow-wrap:anywhere}
+.orbit-library-block {box-sizing:border-box;margin-block:1rem;padding:clamp(1rem,4vw,1.6rem);border:1px solid var(--orbit-line);border-radius:var(--orbit-radius);background:var(--orbit-panel)}
+.orbit-library-side {min-inline-size:0}
+.orbit-library-side asdf-toast .asdf-toast {inline-size:100%}

@@ -1,0 +1,5 @@
+.asdf-tag{display:inline-flex;align-items:center;gap:.4rem;max-inline-size:100%;overflow-wrap:anywhere;padding:.35rem .65rem;border:1px solid #8179a9;border-radius:.6rem;font:700 .9rem/1.2 var(--orbit-font,system-ui,sans-serif)}
+.asdf-tag--small{font-size:.75rem}.asdf-tag--large{font-size:1.05rem}
+.asdf-tag-remove{display:grid;place-items:center;min-width:28px;min-height:28px;border:0;border-radius:.35rem;background:transparent;color:inherit;cursor:pointer}
+.asdf-tag-remove:hover{background:#8179a955}
+.asdf-tag-remove:focus-visible{outline:2px solid currentColor;outline-offset:1px}

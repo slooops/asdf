@@ -1,32 +1,5 @@
-.storybook-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  padding: 15px 20px;
-  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-.storybook-header svg {
-  display: inline-block;
-  vertical-align: top;
-}
-
-.storybook-header h1 {
-  display: inline-block;
-  vertical-align: top;
-  margin: 6px 0 6px 10px;
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1;
-}
-
-.storybook-header button + button {
-  margin-left: 10px;
-}
-
-.storybook-header .welcome {
-  margin-right: 10px;
-  color: #333;
-  font-size: 14px;
-}
+.storybook-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem;padding:1rem clamp(1rem,4vw,2.2rem);border-block-end:1px solid var(--orbit-line,#454264);background:var(--orbit-panel,#1c1b32);color:var(--orbit-paper,#fbfaff);font-family:var(--orbit-font,system-ui,sans-serif)}
+.storybook-header>div,.storybook-header>div>div{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.orbit-mark{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--orbit-acid,#efff46);color:#100f22}
+.storybook-header h1{margin:0;font:1rem var(--orbit-mono,ui-monospace,monospace);letter-spacing:-.035em}
+.welcome{color:var(--orbit-muted,#c9c6e0);font-size:.9rem}
