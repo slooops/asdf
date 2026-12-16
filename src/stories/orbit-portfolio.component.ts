@@ -52,6 +52,6 @@ export class OrbitPortfolioComponent {
   }
 
   protected instrument(id: string): string {
-    return this.story('/story/compounds-orbit-instruments--' + id);
+    return this.story('/story/compounds-' + id + '--playground');
   }
 }
