@@ -1,0 +1,95 @@
+import { Component, Input } from "@angular/core";
+
+export interface OrbitValue {
+  label: string;
+  /** Percentage of the scale, from 0 to 100. */
+  value: number;
+}
+
+function percent(value: number): number {
+  return Number.isFinite(value) ? Math.round(Math.min(100, Math.max(0, value))) : 0;
+}
+
+@Component({
+  selector: "asdf-orbit-bars",
+  standalone: true,
+  template: `
+    <section class="panel">
+      <p class="eyebrow">ACTIVITY / 01</p>
+      <h2>{{ heading }}</h2>
+      @if (values.length) {
+        <ul aria-label="Activity by period">
+          @for (item of values; track $index) {
+            <li>
+              <span class="amount">{{ scale(item.value) }}%</span>
+              <span class="track" aria-hidden="true">
+                <span class="fill" [style.block-size.%]="scale(item.value)"></span>
+              </span>
+              <span>{{ item.label }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="empty">No activity recorded yet.</p>
+      }
+    </section>
+  `,
+  styles: [`
+    :host {display:block;min-inline-size:0;font-family:var(--orbit-font,system-ui)}
+    .panel {padding:clamp(1rem,4vw,1.75rem);border-radius:var(--orbit-radius,1.5rem);background:var(--orbit-blue,#3824ed);color:var(--orbit-paper,#fbfaff)}
+    .eyebrow, li {font: .6875rem var(--orbit-mono,monospace)}
+    .eyebrow {margin:0;color:var(--orbit-acid,#efff46);letter-spacing:.12em}
+    h2 {margin:.35rem 0 1.2rem;font-size:clamp(1.5rem,5vw,2.4rem);letter-spacing:-.045em}
+    ul {display:grid;grid-template-columns:repeat(auto-fit,minmax(2rem,1fr));gap:clamp(.25rem,1vw,.65rem);list-style:none;margin:0;padding:0}
+    li {display:grid;justify-items:center;gap:.35rem;min-inline-size:0;overflow-wrap:anywhere}
+    .amount {font-variant-numeric:tabular-nums}
+    .track {display:flex;align-items:flex-end;width:min(100%,2.7rem);height:clamp(4.75rem,18vw,8rem);background:#ffffff29;border-radius:999px;overflow:hidden}
+    .fill {width:100%;border-radius:inherit;background:var(--orbit-sunset,linear-gradient(#ff9854,#a47aff))}
+    .empty {margin:0;color:var(--orbit-paper,#fbfaff)}
+  `],
+})
+export class OrbitBarsComponent {
+  @Input() heading = "Weekly activity";
+  @Input() values: readonly OrbitValue[] = [];
+  readonly scale = percent;
+}
+
+@Component({
+  selector: "asdf-orbit-goal",
+  standalone: true,
+  template: `
+    <section class="panel">
+      <div>
+        <p class="eyebrow">TARGET / 02</p>
+        <h2>{{ heading }}</h2>
+        <p class="value">{{ progress }}<span>%</span></p>
+        <p class="detail">{{ progress === 100 ? 'Goal reached' : 'Of target reached' }}</p>
+      </div>
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <circle class="track" cx="64" cy="64" r="52" />
+        <circle class="fill" cx="64" cy="64" r="52" pathLength="100"
+                [attr.stroke-dasharray]="progress + ' 100'"
+                [attr.visibility]="progress ? 'visible' : 'hidden'" />
+      </svg>
+    </section>
+  `,
+  styles: [`
+    :host {display:block;min-inline-size:0;font-family:var(--orbit-font,system-ui)}
+    .panel {display:grid;grid-template-columns:minmax(0,1fr) minmax(3.5rem,36%);align-items:center;gap:.65rem;padding:clamp(1rem,4vw,1.75rem);border:1px solid var(--orbit-line,#454264);border-radius:var(--orbit-radius,1.5rem);background:var(--orbit-panel,#1c1b32);color:var(--orbit-paper,#fbfaff)}
+    .eyebrow,.detail {font:.6875rem var(--orbit-mono,monospace);margin:0}
+    .eyebrow {color:var(--orbit-acid,#efff46);letter-spacing:.12em}
+    h2 {font-size:clamp(1rem,3vw,1.45rem);margin:.4rem 0;overflow-wrap:anywhere}
+    .value {font-size:clamp(2.2rem,7vw,4rem);font-weight:700;line-height:1;letter-spacing:-.07em;margin:.45rem 0;font-variant-numeric:tabular-nums}
+    .value span {font-size:.45em;margin-inline-start:.15em}
+    .detail {color:var(--orbit-muted,#c9c6e0)}
+    svg {width:100%;display:block;transform:rotate(-90deg)}
+    circle {fill:none;stroke-width:13}
+    .track {stroke:var(--orbit-line,#454264)}
+    .fill {stroke:var(--orbit-acid,#efff46);stroke-linecap:round}
+  `],
+})
+export class OrbitGoalComponent {
+  @Input() heading = "Daily goal";
+  @Input() value = 0;
+  get progress(): number { return percent(this.value); }
+}

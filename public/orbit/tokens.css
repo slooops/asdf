@@ -1,0 +1,30 @@
+@font-face{font-family:"Space Grotesk";src:url("./space-grotesk.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Space Mono";src:url("./space-mono.woff2") format("woff2");font-display:swap}
+:root {
+  --orbit-font: "Space Grotesk", system-ui, sans-serif;
+  --orbit-mono: "Space Mono", ui-monospace, monospace;
+  --orbit-night: #100f22;
+  --orbit-panel: #1c1b32;
+  --orbit-blue: #3824ed;
+  --orbit-acid: #efff46;
+  --orbit-paper: #fbfaff;
+  --orbit-muted: #c9c6e0;
+  --orbit-line: #454264;
+  --orbit-sunset: linear-gradient(115deg,#ff9854,#ff589e 52%,#a47aff);
+  --orbit-radius: 1.5rem;
+}
+.orbit-showcase,.orbit-demo {box-sizing:border-box; min-block-size:100vh; padding:clamp(1rem,5vw,4rem);background:var(--orbit-night);color:var(--orbit-paper);font-family:var(--orbit-font)}
+.orbit-showcase > * {max-inline-size:68rem;margin-inline:auto}
+.orbit-hero {box-sizing:border-box; overflow:hidden; padding:clamp(1.5rem,5vw,3.5rem); border:1px solid var(--orbit-line); border-radius:var(--orbit-radius); background:radial-gradient(ellipse at 95% 110%,#ab479d 0%,transparent 48%),radial-gradient(ellipse at 88% -30%,#4630e7 0%,transparent 64%),var(--orbit-panel)}
+.orbit-kicker {font:.72rem var(--orbit-mono);letter-spacing:.16em;color:var(--orbit-acid);margin:0}
+.orbit-hero h1 {font-size:clamp(4rem,13vw,8rem);line-height:.9;letter-spacing:-.09em;margin:.85rem 0}
+.orbit-hero h1 span {color:var(--orbit-acid)}
+.orbit-hero p:last-of-type {margin:0;color:var(--orbit-muted)}
+.orbit-swatches {display:flex;gap:.4rem;margin-top:1.3rem}
+.orbit-swatches span {inline-size:2.4rem;block-size:.5rem;border-radius:999px;background:var(--orbit-blue)}
+.orbit-swatches span:nth-child(2) {background:var(--orbit-acid)}
+.orbit-swatches span:nth-child(3) {background:var(--orbit-sunset)}
+.orbit-grid {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;gap:1rem;margin-block:1rem}
+.orbit-workflow {box-sizing:border-box;padding:clamp(1rem,4vw,1.75rem);border:1px solid var(--orbit-line);border-radius:var(--orbit-radius);background:var(--orbit-panel)}
+.orbit-workflow h2 {margin:.4rem 0 1rem;font-size:1.65rem}
+@media (max-width: 720px) {.orbit-grid {grid-template-columns:minmax(0,1fr)}}
