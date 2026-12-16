@@ -1,5 +1,5 @@
 :host {
-  font-family: "Inter", sans-serif;
+  font-family: var(--orbit-font, "Space Grotesk", system-ui, sans-serif);
 }
 
 .asdf-modal-backdrop {

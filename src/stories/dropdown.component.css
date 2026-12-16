@@ -1,7 +1,7 @@
 .asdf-dropdown {
   position: relative;
   display: inline-block;
-  font-family: "Inter", sans-serif;
+  font-family: var(--orbit-font, "Space Grotesk", system-ui, sans-serif);
 }
 
 .caret-icon {

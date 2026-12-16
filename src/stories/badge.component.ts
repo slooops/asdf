@@ -5,6 +5,7 @@ import { Component, Input } from "@angular/core";
   selector: "asdf-badge",
   standalone: true,
   imports: [CommonModule],
+  styleUrls: ["./badge.component.css"],
   template: `
     <span class="asdf-badge" [ngClass]="'asdf-badge--' + type">
       {{ label }}

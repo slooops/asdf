@@ -4,7 +4,7 @@
   width: 100%;
   border: none;
   margin: 12px 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--orbit-font, "Space Grotesk", system-ui, sans-serif);
 }
 
 .asdf-divider::before,

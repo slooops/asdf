@@ -28,3 +28,7 @@
 .orbit-workflow {box-sizing:border-box;padding:clamp(1rem,4vw,1.75rem);border:1px solid var(--orbit-line);border-radius:var(--orbit-radius);background:var(--orbit-panel)}
 .orbit-workflow h2 {margin:.4rem 0 1rem;font-size:1.65rem}
 @media (max-width: 720px) {.orbit-grid {grid-template-columns:minmax(0,1fr)}}
+
+.orbit-component-set {--orbit-context-ink:var(--orbit-paper);--orbit-focus:#a996ff}
+.orbit-stack {display:grid;gap:1rem}
+.orbit-row {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}

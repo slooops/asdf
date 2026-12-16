@@ -1,9 +1,11 @@
-import { Meta, StoryObj } from "@storybook/angular";
+import { applicationConfig, Meta, StoryObj } from "@storybook/angular";
+import { provideRouter } from "@angular/router";
 import { CardComponent } from "./card.component";
 
 const meta: Meta<CardComponent> = {
   title: "Components/Card",
   component: CardComponent,
+  decorators: [applicationConfig({ providers: [provideRouter([])] })],
   tags: ["autodocs"],
   argTypes: {
     title: { control: "text" },

@@ -1,0 +1,10 @@
+.asdf-badge {
+  display:inline-flex; align-items:center; gap:.45rem;
+  padding:.3rem .65rem; border:1px solid currentColor; border-radius:999px;
+  font:.75rem/1.2 var(--orbit-mono,monospace); max-inline-size:100%;
+  overflow-wrap:anywhere; background:var(--orbit-panel,#1c1b32); color:var(--orbit-muted,#c9c6e0);
+}
+.asdf-badge::before {content:"";inline-size:.45rem;block-size:.45rem;flex:none;border-radius:50%;background:currentColor}
+.asdf-badge--success {color:var(--orbit-acid,#efff46)}
+.asdf-badge--warning {color:#ffb475}
+.asdf-badge--error {color:#ff9ebd}

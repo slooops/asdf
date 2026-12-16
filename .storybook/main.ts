@@ -1,5 +1,6 @@
 import type { StorybookConfig } from "@storybook/angular";
 const isProduction = process.env.NODE_ENV === "production";
+const orbitFonts = '<link rel="stylesheet" href="./orbit/tokens.css">';
 
 const config: StorybookConfig = {
   // Updated to match your file structure
@@ -26,8 +27,9 @@ const config: StorybookConfig = {
       ? `
         ${head}
         <base href="/asdf/">
+        ${orbitFonts}
       `
-      : head,
+      : `${head}\n${orbitFonts}`,
 
   docs: {
     autodocs: true

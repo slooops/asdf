@@ -1,5 +1,5 @@
 .asdf-breadcrumb {
-  font-family: "Inter", sans-serif;
+  font-family: var(--orbit-font, "Space Grotesk", system-ui, sans-serif);
   font-size: 14px;
   font-weight: 500;
   color: #555e67;
