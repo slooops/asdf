@@ -5,7 +5,8 @@ import {
 
 const meta: Meta = {
   title: "Compounds/Orbit Instruments",
-  tags: ["!autodocs"],
+  // Keep shared story URLs working without adding a second sidebar entry.
+  tags: ["!dev", "!autodocs"],
   decorators: [moduleMetadata({
     imports: [OrbitRampComponent, OrbitTickScaleComponent, OrbitCapsuleComponent, OrbitRouteComponent, OrbitPulseComponent],
   })],
