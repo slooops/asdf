@@ -16,12 +16,10 @@ import { Component, Input } from "@angular/core";
             <a [href]="crumb.link" class="asdf-breadcrumb-link">{{
               crumb.label
             }}</a>
-            <span class="asdf-breadcrumb-separator"
-              ><i class="asdf-icon asdf-icon-caret-left"></i
-            ></span>
+            <span class="asdf-breadcrumb-separator" aria-hidden="true">/</span>
           </ng-container>
           <ng-template #lastCrumb>
-            <span class="asdf-breadcrumb-current">{{ crumb.label }}</span>
+            <span class="asdf-breadcrumb-current" aria-current="page">{{ crumb.label }}</span>
           </ng-template>
         </li>
       </ol>

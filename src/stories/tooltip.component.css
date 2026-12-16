@@ -6,16 +6,21 @@
 
 .asdf-tooltip {
   position: absolute;
-  padding: 4px 10px;
+  padding: .4rem .65rem;
   border-radius: 6px;
-  background-color: #373c42;
-  color: #fff;
-  font-family: "Inter", sans-serif;
+  background-color: var(--orbit-surface,#1c1b32);
+  color: var(--orbit-fg,#fbfaff);
+  border:1px solid #8179a9;
+  box-shadow:0 8px 25px #100f2250;
+  font-family: var(--orbit-font, "Space Grotesk", system-ui, sans-serif);
   font-size: 12px;
   font-weight: 400;
-  white-space: nowrap;
+  width:max-content;
+  max-width:min(14rem,calc(100vw - 2rem));
+  overflow-wrap:anywhere;
   pointer-events: none;
   opacity: 0;
+  visibility:hidden;
   transition: opacity 0.2s ease;
   z-index: 100;
 }
@@ -23,6 +28,7 @@
 .asdf-tooltip-wrapper:hover .asdf-tooltip,
 .asdf-tooltip-wrapper:focus-within .asdf-tooltip {
   opacity: 1;
+  visibility:visible;
 }
 
 .asdf-tooltip--top {
@@ -48,3 +54,5 @@
   top: 50%;
   transform: translateY(-50%);
 }
+
+@media (prefers-reduced-motion: reduce){.asdf-tooltip{transition:none}}

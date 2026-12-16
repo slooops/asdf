@@ -19,24 +19,18 @@ import { InputComponent } from "./input.component";
       <!-- Place your form fields inside the container -->
       <form class="form-stack" (submit)="onSubmit($event)">
         <div class="form-group">
-          <label for="name">Name</label>
-          <!-- <input id="name" type="text" class="form-control" name="name" /> -->
           <asdf-input
-            id="name"
+            label="Name"
             type="text"
             [(value)]="formData.name"
-            style="width: 40vw"
           ></asdf-input>
         </div>
 
         <div class="form-group">
-          <label for="email">Email</label>
-          <!-- <input id="email" type="email" class="form-control" name="email" /> -->
           <asdf-input
-            id="email"
+            label="Email"
             type="email"
             [(value)]="formData.email"
-            style="width: 40vw"
           ></asdf-input>
         </div>
 

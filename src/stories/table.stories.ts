@@ -1,10 +1,13 @@
-import { Meta, StoryObj } from "@storybook/angular";
+import { applicationConfig, Meta, StoryObj } from "@storybook/angular";
 import { TableComponent } from "./table.component";
+
+import { provideRouter } from "@angular/router";
 
 const meta: Meta<TableComponent> = {
   title: "Components/Table",
   component: TableComponent,
   tags: ["autodocs"],
+  decorators: [applicationConfig({ providers: [provideRouter([])] })],
   argTypes: {
     title: { control: "text" },
     subtitle: { control: "text" },

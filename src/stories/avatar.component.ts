@@ -19,6 +19,8 @@ import { Component, Input } from "@angular/core";
       <span
         *ngIf="status"
         class="asdf-avatar-status"
+        role="img"
+        [attr.aria-label]="status"
         [ngClass]="'asdf-avatar-status--' + status"
       ></span>
     </div>
@@ -47,6 +49,6 @@ export class AvatarComponent {
 
   get backgroundStyle(): Record<string, string> {
     if (this.src) return {};
-    return { "background-color": this.color || "#049fd9" };
+    return { "background-color": this.color || "var(--orbit-blue,#3824ed)" };
   }
 }

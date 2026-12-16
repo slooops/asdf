@@ -4,7 +4,7 @@
   width: 100%;
   border: none;
   margin: 12px 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--orbit-font, "Space Grotesk", system-ui, sans-serif);
 }
 
 .asdf-divider::before,
@@ -12,7 +12,7 @@
   content: "";
   flex: 1;
   height: 1px;
-  background-color: #e1e4e8;
+  background-color: var(--orbit-divider,#8179a9);
 }
 
 .asdf-divider:not(.asdf-divider--with-label)::after {
@@ -26,12 +26,12 @@
 
 .asdf-divider-label {
   padding: 0 12px;
-  font-size: 11px;
+  font: .72rem var(--orbit-mono,ui-monospace,monospace);
   font-weight: 600;
-  color: #6c757d;
+  color: var(--orbit-context-ink,#30265a);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .asdf-divider--vertical {

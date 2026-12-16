@@ -1,46 +1,19 @@
-.card,
-.container {
-  position: relative;
-  display: block;
-  padding: 16px;
-  background-color: #fff;
-  border: 2px solid #e1e4e8;
-  border-radius: 8px;
-  transition: all linear 0.5s;
-  width: auto;
-  overflow: visible;
+:host {display:block;min-inline-size:0;font-family:var(--orbit-font,system-ui)}
+.card,.container {
+  box-sizing:border-box; padding:clamp(1rem,4vw,1.5rem);
+  border:1px solid var(--orbit-border,#454264); border-radius:var(--orbit-radius,1.5rem);
+  background:var(--orbit-surface,#1c1b32); color:var(--orbit-fg,#fbfaff);
+  overflow-wrap:anywhere;
 }
-
-.card:hover {
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.05);
-}
-
-.card-title {
-  // @extend .text-md;
-}
-
-.card-subtitle {
-  // @extend .text-sm;
-}
-
-.card-title-stack {
-  padding: 0 0 10px 0;
-}
-
+.card {background:linear-gradient(145deg,var(--orbit-tint,#342956) 0%,var(--orbit-surface,#1c1b32) 65%)}
+.card-title,.card-subtitle {margin:0}
+.card-content {background:transparent;color:inherit}
+.card,.container {--orbit-context-ink:var(--orbit-fg,#fbfaff)}
+.card-title {color:var(--orbit-fg,#fbfaff)}
+.card-title {font-size:1.4rem;font-weight:700;letter-spacing:-.035em}
+.card-subtitle {color:var(--orbit-fg-muted,#c9c6e0);margin-block-start:.25rem}
+.card-title-stack:not(:empty) {margin-block-end:.85rem}
 .card-placeholder {
-  background-color: #f7f7f7;
-  height: 150px;
-  cursor: pointer;
-}
-
-.card-content {
-  background-color: #ffffff;
-  height: fit-content;
-  // cursor: pointer;
-}
-
-.container {
-  border: 0;
-  border-radius: 12px;
-  box-shadow: 0 3px 8px #00000014;
+  min-block-size:8rem; border-radius:1rem;
+  background:radial-gradient(ellipse at 90% 0%,#ad7bfa77,transparent 70%),linear-gradient(120deg,var(--orbit-raised,#302750),var(--orbit-tint,#342956));
 }

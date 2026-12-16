@@ -1,10 +1,11 @@
 .asdf-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: .65rem;
+  min-block-size: 44px;
   cursor: pointer;
   user-select: none;
-  font-family: "Inter", sans-serif;
+  font-family: var(--orbit-font, system-ui, sans-serif);
 }
 
 .asdf-toggle--disabled {
@@ -23,7 +24,7 @@
   position: relative;
   width: 36px;
   height: 20px;
-  background-color: #e1e4e8;
+  background-color: #51496e;
   border-radius: 20px;
   transition: background-color 0.2s ease;
   flex-shrink: 0;
@@ -40,7 +41,7 @@
 }
 
 .asdf-toggle-track--on {
-  background-color: #049fd9;
+  background-color: var(--orbit-acid, #efff46);
 }
 
 .asdf-toggle-thumb {
@@ -78,11 +79,15 @@
 }
 
 .asdf-toggle-label {
-  font-size: 12px;
+  font-size: 1rem;
   font-weight: 600;
-  color: #555e67;
+  color: var(--orbit-context-ink, #30265a);
 }
 
 .asdf-toggle-input:focus-visible + .asdf-toggle-track {
-  box-shadow: 0 0 0 3px rgba(4, 159, 217, 0.4);
+  outline: 2px solid var(--orbit-focus, #6948ff);
+  outline-offset: 3px;
 }
+
+.asdf-toggle-track--on .asdf-toggle-thumb {background:var(--orbit-on-acid,#100f22)}
+@media (prefers-reduced-motion: reduce) {.asdf-toggle-track,.asdf-toggle-thumb {transition:none}}

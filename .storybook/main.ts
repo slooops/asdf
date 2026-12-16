@@ -1,5 +1,16 @@
 import type { StorybookConfig } from "@storybook/angular";
 const isProduction = process.env.NODE_ENV === "production";
+const orbitManagerHead = `
+  <link rel="stylesheet" href="./orbit/tokens.css">
+  <style>
+    /* Storybook 8 hardcodes white for selected sidebar rows. */
+    :root:not([data-orbit-theme="light"]) [data-item-id][data-selected="true"],
+    :root:not([data-orbit-theme="light"]) [data-item-id][data-selected="true"] a,
+    :root:not([data-orbit-theme="light"]) [data-item-id][data-selected="true"] svg {
+      color: var(--orbit-night, #100f22);
+    }
+  </style>
+`;
 
 const config: StorybookConfig = {
   // Updated to match your file structure
@@ -26,8 +37,9 @@ const config: StorybookConfig = {
       ? `
         ${head}
         <base href="/asdf/">
+        ${orbitManagerHead}
       `
-      : head,
+      : `${head}\n${orbitManagerHead}`,
 
   docs: {
     autodocs: true

@@ -1,10 +1,13 @@
-import { Meta, StoryObj } from "@storybook/angular";
+import { applicationConfig, Meta, StoryObj } from "@storybook/angular";
 import { FormComponent } from "./form.component";
+
+import { provideRouter } from "@angular/router";
 
 const meta: Meta<FormComponent> = {
   title: "Components/Form",
   component: FormComponent,
   tags: ["autodocs"],
+  decorators: [applicationConfig({ providers: [provideRouter([])] })],
   argTypes: {
     useContainer: {
       control: "boolean",

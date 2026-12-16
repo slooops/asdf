@@ -1,32 +1,9 @@
-.asdf-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 16px;
-}
-
-.asdf-table th,
-.asdf-table td {
-  text-align: left;
-  font-size: 13px;
-  font-weight: bold;
-  padding: 8px;
-  line-height: 1.42857143;
-  vertical-align: top;
-  background-color: #ffffff;
-}
-
-.asdf-table th {
-  font-weight: 600;
-  border-bottom: 3px solid #ddd;
-}
-
-.asdf-table tr:hover {
-  background-color: #ffffff;
-}
-
-.asdf-table td {
-  font-size: 14px;
-  color: #333;
-  border-bottom: 1px solid #ddd;
-  text-align: left;
-}
+:host{display:block;min-inline-size:0}
+.asdf-table-scroll{overflow-x:auto;max-inline-size:100%;overscroll-behavior-x:contain;border:1px solid var(--orbit-border,#454264);border-radius:.9rem}
+.asdf-table-scroll:focus-visible{outline:2px solid var(--orbit-focus,#6948ff);outline-offset:3px}
+.asdf-table{width:100%;min-width:22rem;border-collapse:collapse;background:var(--orbit-surface,#1c1b32);color:var(--orbit-fg,#fbfaff);font-family:var(--orbit-font,system-ui,sans-serif)}
+.asdf-table th,.asdf-table td{text-align:start;padding:.7rem .85rem;border-block-end:1px solid var(--orbit-border,#454264)}
+.asdf-table th{background:var(--orbit-raised,#302750);color:var(--orbit-emphasis,#efff46);font:.75rem var(--orbit-mono,ui-monospace,monospace);letter-spacing:.025em}
+.asdf-table tbody tr:nth-child(even){background:var(--orbit-stripe,#24203b)}
+.asdf-table tbody tr:hover{background:var(--orbit-tint,#342b54)}
+.asdf-table tbody tr:last-child td{border-block-end:0}

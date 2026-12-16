@@ -13,14 +13,11 @@ import {
   imports: [CommonModule],
   template: `
     <div class="asdf-dropdown" [class.open]="isOpen">
-      <button [ngClass]="triggerClasses" (click)="toggleDropdown()">
+      <button type="button" [attr.aria-expanded]="isOpen" [ngClass]="triggerClasses" (click)="toggleDropdown()">
         {{ selectedLabel || placeholder }}
         <i
           class="asdf-icon asdf-icon-caret-down caret-icon"
           [class.rotated]="isOpen"
-          [ngStyle]="{
-            filter: style === 'primary' ? 'brightness(0) invert(1)' : 'none'
-          }"
         ></i>
       </button>
 
@@ -28,7 +25,7 @@ import {
         <li
           *ngFor="let item of items; let i = index"
           (click)="selectItem(item)"
-          [class.selected]="item === selectedItem"
+          [class.selected]="item.label === selectedLabel && item.value === selectedItem"
           [attr.tabindex]="0"
           (keydown)="onKeydown($event, i)"
         >
@@ -74,9 +71,11 @@ export class DropdownComponent {
     if (!parent) return;
 
     if (event.key === "ArrowDown") {
+      event.preventDefault();
       const nextIndex = (index + 1) % listLength;
       (parent.children[nextIndex] as HTMLElement).focus();
     } else if (event.key === "ArrowUp") {
+      event.preventDefault();
       const prevIndex = (index - 1 + listLength) % listLength;
       (parent.children[prevIndex] as HTMLElement).focus();
     } else if (event.key === "Enter") {

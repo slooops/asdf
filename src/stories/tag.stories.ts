@@ -35,7 +35,7 @@ export const Large: Story = {
 };
 
 export const CustomColor: Story = {
-  args: { color: "#e84b28" }, // Example custom color (reddish)
+  args: { color: "#ff9854" }, // Example custom color (sunset orange)
 };
 
 export const Removable: Story = {

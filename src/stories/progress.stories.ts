@@ -62,6 +62,6 @@ export const Error: Story = {
 export const CustomColor: Story = {
   args: {
     progress: 75,
-    color: "#28a745", // Success green
+    color: "#efff46", // Orbit lime
   },
 };

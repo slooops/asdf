@@ -5,6 +5,7 @@ import { Component, Input, Output, EventEmitter } from "@angular/core";
   selector: "asdf-button",
   standalone: true,
   imports: [CommonModule],
+  styleUrls: ["./button.component.css"],
   template: `
     <button
       type="button"
