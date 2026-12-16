@@ -20,6 +20,8 @@ function ratio(value: number, target: number): number {
   return target > 0 && Number.isFinite(target) ? Math.min(1, nonnegative(value) / target) : 0;
 }
 
+let nextChartId = 0;
+
 const panel = `
   :host { display:block; min-inline-size:0; font-family:var(--orbit-font,system-ui); color:var(--orbit-fg,#fbfaff); }
   .instrument { box-sizing:border-box; display:grid; align-content:start; gap:.8rem; block-size:100%; min-inline-size:0;
@@ -49,10 +51,17 @@ const panel = `
         <ul class="ramp" aria-label="Delivery by cycle">
           @for (point of points; track $index) {
             <li>
-              <span class="bar" aria-hidden="true" [class.planned]="point.planned"
-                [style.--lift.%]="height(point.value)" [style.--hue]="color($index)">
-                <i></i>
-              </span>
+              <svg class="bar" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"
+                [style.--hue]="color($index)">
+                <defs>
+                  <linearGradient [id]="rampId + '-' + $index" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" class="bar-top"/>
+                    <stop offset="100%" class="bar-base"/>
+                  </linearGradient>
+                </defs>
+                <path [attr.d]="shape(point.value)" [class.planned]="point.planned"
+                  [attr.fill]="'url(#' + rampId + '-' + $index + ')'" />
+              </svg>
               <span class="label">{{ point.label }}</span>
               <span class="amount">{{ display(point.value) | number }}{{ point.planned ? ' target' : '' }}</span>
             </li>
@@ -66,10 +75,10 @@ const panel = `
   styles: [panel, `
     .ramp {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,3rem),1fr));gap:.6rem;list-style:none;padding:0;margin:.4rem 0 0}
     li {min-inline-size:0;display:grid;gap:.28rem;text-align:center;align-content:start;overflow-wrap:anywhere}
-    .bar {position:relative;display:block;height:6.25rem}
-    .bar i {position:absolute;inset:auto 0 0;height:var(--lift);border-radius:.5rem .5rem .35rem .35rem;
-      background:linear-gradient(165deg,var(--hue),color-mix(in srgb,var(--hue),#3824ed 30%));clip-path:polygon(0 40%,100% 0,100% 100%,0 100%)}
-    .planned i {background:var(--orbit-track,#514678)}
+    .bar {display:block;width:100%;height:6.25rem;overflow:visible}
+    .bar-top {stop-color:var(--hue)}
+    .bar-base {stop-color:color-mix(in srgb,var(--hue),#3824ed 27%)}
+    .planned {fill:var(--orbit-track,#514678)}
     .amount {font-size:.75rem;color:var(--orbit-fg-muted,#c9c6e0)}
   `],
 })
@@ -79,12 +88,22 @@ export class OrbitRampComponent {
   @Input() points: readonly OrbitRampPoint[] = [];
   protected readonly display = nonnegative;
   protected get total() { return this.points.reduce((total, point) => total + (point.planned ? 0 : nonnegative(point.value)), 0); }
-  protected height(value: number) {
-    return 100 * ratio(value, this.points.reduce((max, point) => Math.max(max, nonnegative(point.value)), 0));
+  protected readonly rampId = 'orbit-ramp-' + nextChartId++;
+  protected shape(value: number): string {
+    const max = this.points.reduce((highest, point) => Math.max(highest, nonnegative(point.value)), 0);
+    const height = 100 * ratio(value, max);
+    if (!height) return '';
+    const top = 100 - height;
+    const left = top + .4 * height;
+    const r = Math.min(7, height * .18);
+    const slope = .4 * height / 100;
+    return `M0 ${left + r} Q0 ${left} 8 ${left - 8 * slope} L92 ${top + 8 * slope}
+      Q100 ${top} 100 ${top + r} V${100 - r} Q100 100 92 100 H8
+      Q0 100 0 ${100 - r} Z`;
   }
-  protected color(index: number) {
-    const palette = ["#ff9854", "#ff6b79", "#ed59a7", "#a47aff"];
-    return palette[index % palette.length];
+  protected color(index: number): string {
+    const palette = ["#ff9854", "#ff6b79", "#ed59a7", "#a47aff", "#3357ff"];
+    return palette[Math.min(index, palette.length - 1)];
   }
 }
 
@@ -207,19 +226,36 @@ export class OrbitRouteComponent {
       <p class="reading">{{ progress | number:'1.0-0' }}<small>%</small></p>
       <div class="pulse">
         <p class="label">{{ caption }}</p>
-        <span class="dial" aria-hidden="true" [style.--sweep.%]="progress"></span>
+        <svg class="dial" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient [id]="dialId" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" class="dial-start"/>
+              <stop offset="80%" class="dial-end"/>
+            </linearGradient>
+          </defs>
+          <circle class="dial-track" cx="50" cy="50" r="41"/>
+          @if (progress > 0) {
+            <circle class="dial-fill" cx="50" cy="50" r="41" pathLength="100"
+              [attr.stroke]="'url(#' + dialId + ')'"
+              [attr.stroke-dasharray]="progress === 100 ? null : progress + ' 100'"/>
+          }
+        </svg>
       </div>
     </section>
   `,
   styles: [panel, `
     .pulse {display:grid;grid-template-columns:minmax(0,1fr) min(37%,5rem);align-items:end;gap:.5rem}
-    .dial {display:block;aspect-ratio:1;border-radius:50%;
-      background:conic-gradient(#ff9854 0,var(--orbit-pulse-peak,#df5db6) var(--sweep),var(--orbit-track,#514678) var(--sweep) 100%);
-      mask:radial-gradient(farthest-side,transparent 65%,#000 67%)}
+    .dial {display:block;width:100%;aspect-ratio:1}
+    .dial circle {fill:none;stroke-width:16}
+    .dial-track {stroke:var(--orbit-track,#514678)}
+    .dial-fill {stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+    .dial-start {stop-color:#ff9854}
+    .dial-end {stop-color:var(--orbit-pulse-peak,#df5db6)}
   `],
 })
 export class OrbitPulseComponent {
   @Input() heading = "Feedback pulse";
+  protected readonly dialId = 'orbit-pulse-' + nextChartId++;
   @Input() caption = "Response rate";
   @Input() value = 0;
   protected get progress() { return 100 * ratio(this.value, 100); }

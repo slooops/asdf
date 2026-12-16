@@ -63,13 +63,13 @@
 }
 
 .asdf-avatar-status--online {
-  background-color: var(--orbit-acid,#efff46);
+  background-color: var(--orbit-avatar-online,#efff46);
 }
 
 .asdf-avatar-status--offline {
-  background-color: var(--orbit-fg-muted,#c9c6e0);
+  background-color: var(--orbit-avatar-offline,#c9c6e0);
 }
 
 .asdf-avatar-status--busy {
-  background-color: #ff9ebd;
+  background-color: var(--orbit-avatar-busy,#ff9ebd);
 }
