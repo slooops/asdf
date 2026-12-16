@@ -491,6 +491,13 @@
   }
   body {
     font-family: "Inter", sans-serif;
+  }
+  /* Keep wide Controls tables scrollable without widening the Docs canvas. */
+  .sbdocs :has(> table.docblock-argstable) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
   }</style><link href="main.0f03fa72edcae92f467c.css" rel="stylesheet"><style>#storybook-root[hidden],
       #storybook-docs[hidden] {
         display: none !important;
