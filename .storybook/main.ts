@@ -4,9 +4,9 @@ const orbitManagerHead = `
   <link rel="stylesheet" href="./orbit/tokens.css">
   <style>
     /* Storybook 8 hardcodes white for selected sidebar rows. */
-    :root [data-item-id][data-selected="true"],
-    :root [data-item-id][data-selected="true"] a,
-    :root [data-item-id][data-selected="true"] svg {
+    :root:not([data-orbit-theme="light"]) [data-item-id][data-selected="true"],
+    :root:not([data-orbit-theme="light"]) [data-item-id][data-selected="true"] a,
+    :root:not([data-orbit-theme="light"]) [data-item-id][data-selected="true"] svg {
       color: var(--orbit-night, #100f22);
     }
   </style>
