@@ -63,11 +63,13 @@ html[data-orbit-theme] body.sb-show-main {
   --orbit-context-ink: var(--orbit-fg);
 }
 html[data-orbit-theme] .sbdocs .sb-story {
-  background: var(--orbit-canvas);
+  /* Inline examples share the Docs surface rather than painting a second canvas. */
+  background: transparent;
   color: var(--orbit-fg);
   --orbit-context-ink: var(--orbit-fg);
+  --orbit-demo-backdrop: transparent;
 }
-.orbit-showcase,.orbit-demo {box-sizing:border-box; min-block-size:100vh; padding:clamp(1rem,5vw,4rem);background:var(--orbit-canvas,#100f22);color:var(--orbit-fg,#fbfaff);font-family:var(--orbit-font)}
+.orbit-showcase,.orbit-demo {box-sizing:border-box; min-block-size:100vh; padding:clamp(1rem,5vw,4rem);background:var(--orbit-demo-backdrop,var(--orbit-canvas,#100f22));color:var(--orbit-fg,#fbfaff);font-family:var(--orbit-font)}
 .orbit-showcase > * {max-inline-size:68rem;margin-inline:auto}
 .orbit-hero {box-sizing:border-box; overflow:hidden; padding:clamp(1.5rem,5vw,3.5rem); border:1px solid var(--orbit-border,#454264); border-radius:var(--orbit-radius); background:radial-gradient(ellipse at 95% 110%,var(--orbit-hero-sunset) 0%,transparent 48%),radial-gradient(ellipse at 88% -30%,var(--orbit-hero-violet) 0%,transparent 64%),var(--orbit-surface,#1c1b32)}
 .orbit-kicker {font:.72rem var(--orbit-mono);letter-spacing:.16em;color:var(--orbit-emphasis);margin:0}
