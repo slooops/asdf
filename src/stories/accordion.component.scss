@@ -1,6 +1,6 @@
 .asdf-accordion{border:1px solid var(--orbit-border,#454264);border-radius:1rem;background:var(--orbit-surface,#1c1b32);color:var(--orbit-fg,#fbfaff);overflow:hidden;font-family:var(--orbit-font,system-ui,sans-serif)}
 .asdf-accordion.borderless{border-color:transparent}
-.asdf-accordion-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:start;width:100%;min-height:48px;padding:.85rem 1rem;border:0;background:transparent;color:inherit;font:700 1.05rem var(--orbit-font,system-ui,sans-serif);cursor:pointer}
+.asdf-accordion-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;text-align:start;overflow-wrap:anywhere;width:100%;min-height:48px;padding:.85rem 1rem;border:0;background:transparent;color:inherit;font:700 1.05rem var(--orbit-font,system-ui,sans-serif);cursor:pointer}
 .asdf-accordion-header:hover,.asdf-accordion-header[aria-expanded="true"]{background:var(--orbit-blue,#3824ed);color:var(--orbit-on-blue,#fbfaff)}
 .asdf-accordion-header:focus-visible{outline:2px solid var(--orbit-acid,#efff46);outline-offset:-4px}
 .asdf-accordion-header i{display:none}
