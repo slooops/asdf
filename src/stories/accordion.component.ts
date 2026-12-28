@@ -1,5 +1,7 @@
 import { CommonModule } from "@angular/common";
-import { Component, Input } from "@angular/core";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
+
+let nextPanelId = 0;
 
 @Component({
   selector: "asdf-accordion",
@@ -11,6 +13,7 @@ import { Component, Input } from "@angular/core";
         class="asdf-accordion-header"
         type="button"
         [attr.aria-expanded]="open"
+        [attr.aria-controls]="panelId"
         (click)="toggleAccordion()"
       >
         {{ title }}
@@ -21,8 +24,8 @@ import { Component, Input } from "@angular/core";
         ></i>
       </button>
 
-      <div class="asdf-accordion-wrapper" [class.open]="open">
-        <div class="asdf-accordion-content" *ngIf="open">
+      <div class="asdf-accordion-wrapper" [class.open]="open" [id]="panelId" [hidden]="!open">
+        <div class="asdf-accordion-content">
           <ng-content></ng-content>
 
           <!-- Optional placeholder -->
@@ -38,13 +41,17 @@ import { Component, Input } from "@angular/core";
   styleUrls: ["./accordion.component.scss"],
 })
 export class AccordionComponent {
+  readonly panelId = `asdf-accordion-panel-${++nextPanelId}`;
   @Input() title: string = "Accordion Title";
   @Input() open: boolean = false;
   @Input() borderless: boolean = false;
   @Input() showPlaceholder: boolean = true;
 
+  @Output() openChange = new EventEmitter<boolean>();
+
   toggleAccordion() {
     this.open = !this.open;
+    this.openChange.emit(this.open);
   }
   updateCoords(event: MouseEvent) {
     const target = event.target as HTMLElement;
